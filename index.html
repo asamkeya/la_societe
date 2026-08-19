@@ -55,9 +55,8 @@
 </head>
 <body>
   <div class="wrap">
-    <p class="eyebrow">python · live</p>
     <h1>la_societe()</h1>
-    <p class="sub">L'efficacité croît, les valeurs s'effacent. La spirale de nos sociétés contemporaines.<br><span style="color:var(--pink)">Lance le programme...</span></p>
+    <p class="sub">La spirale de nos sociétés contemporaines.<br><span style="color:var(--pink)">Lance le programme...</span></p>
 
     <div class="card">
       <div class="head"><div class="dots"><i></i><i></i><i></i></div><span class="tag">la_societe.py</span></div>
@@ -106,9 +105,9 @@ def la_societe():
     print("La beauté était un détour.")
     print("La justice prenait du temps.")
     print("L'amour n'était pas mesurable.")
-    print("La liberté était inefficace.")
+    print("La liberté n'entrait pas dans le modèle.")
     print()
-    print("Nous avons donc tout amélioré.")
+    print("Nous avons donc tout optimisé.")
     print()
     print("Nous avons oublié pourquoi.")
 
@@ -128,8 +127,8 @@ la_societe()
   function highlight(code){var o='',last=0,m;re.lastIndex=0;while((m=re.exec(code))){o+=esc(code.slice(last,m.index));if(m[1])o+=sp('cmt',m[1]);else if(m[2]||m[3])o+=sp('str',m[2]||m[3]);else if(m[4])o+=sp('dec',m[4]);else if(m[5])o+=sp('kw',m[5]);else if(m[6])o+=sp('fn',m[6]);else if(m[7])o+=sp('num',m[7]);last=re.lastIndex;}o+=esc(code.slice(last));return o;}
   document.getElementById('codeView').innerHTML=highlight(CODE);
 
-  // sortie pre-enregistree (repli si Python ne charge pas)
-  var FALLBACK=[
+  // sortie du programme
+  var OUTPUT=[
     "Nous avons gagné 1 points d'efficacité.",
     "Beauté : 99 | Justice : 99 | Amour : 99 | Liberté : 99",
     "",
@@ -178,62 +177,32 @@ la_societe()
     "La beauté était un détour.",
     "La justice prenait du temps.",
     "L'amour n'était pas mesurable.",
-    "La liberté était inefficace.",
+    "La liberté n'entrait pas dans le modèle.",
     "",
-    "Nous avons donc tout amélioré.",
+    "Nous avons donc tout optimisé.",
     "",
     "Nous avons oublié pourquoi."
   ];
 
   var runBtn=document.getElementById('runBtn'), statusEl=document.getElementById('status');
   var outCard=document.getElementById('outCard'), outView=document.getElementById('outView');
-  var pyodide=null, pyLoading=null;
-
-  function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-
-  async function ensurePyodide(){
-    if(pyodide) return pyodide;
-    if(!pyLoading){
-      pyLoading=(async function(){
-        await loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
-        pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
-        return pyodide;
-      })();
-    }
-    return pyLoading;
-  }
-
-  async function getOutput(){
-    try{
-      statusEl.textContent='Chargement de Python...';
-      var py=await ensurePyodide();
-      var buf=[];
-      py.setStdout({batched:function(s){buf.push(s);}});
-      statusEl.textContent='Exécution...';
-      await py.runPythonAsync(CODE);
-      var text=buf.join('');
-      return {lines:text.replace(/\s+$/,'').split('\n'), real:true};
-    }catch(e){
-      return {lines:FALLBACK.slice(), real:false};
-    }
-  }
 
   function renderLine(line){
-    // colore les chiffres, accentue la chute
     if(/oubli/i.test(line)) return '<span class="end">'+esc(line)+'</span>';
     return esc(line).replace(/\d+/g,function(d){return '<span class="n">'+d+'</span>';});
   }
 
   var revealTimer=null;
-  function reveal(lines, real){
+  function reveal(lines){
     outCard.classList.add('show');
     outView.innerHTML='';
+    statusEl.textContent='Exécution...';
     var i=0;
     clearInterval(revealTimer);
     revealTimer=setInterval(function(){
       if(i>=lines.length){
         clearInterval(revealTimer);
-        statusEl.textContent = real ? 'Terminé.' : 'Terminé (sortie pré-enregistrée).';
+        statusEl.textContent='Terminé.';
         runBtn.disabled=false; runBtn.textContent='Relancer';
         return;
       }
@@ -244,10 +213,9 @@ la_societe()
     }, 55);
   }
 
-  runBtn.addEventListener('click', async function(){
+  runBtn.addEventListener('click', function(){
     runBtn.disabled=true; runBtn.textContent='...';
-    var r=await getOutput();
-    reveal(r.lines, r.real);
+    reveal(OUTPUT);
   });
 </script>
 </body>
