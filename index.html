@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>la_societe() · exécuter</title>
+<style>
+  :root{
+    --bg:#120e1c;--panel:#17121f;--panel-2:#1e1730;--ink:#ECE6F5;--muted:#A99AC9;
+    --pink:#FF6FB5;--pink-soft:#FFC1E0;--blue:#4DA6FF;--blue-soft:#8AD8FF;--line:#2a2140;
+    --kw:#FF7AB6;--str:#6FC3FF;--num:#FFC1E0;--cmt:#B49FD4;--fn:#8AD8FF;--dec:#FF9AD0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:
+      radial-gradient(120% 70% at 0% 0%, rgba(255,111,181,.12), transparent 55%),
+      radial-gradient(120% 70% at 100% 100%, rgba(77,166,255,.12), transparent 55%),var(--bg);
+    color:var(--ink);font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    min-height:100vh;padding:22px 16px 56px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{margin:0;font-size:26px;font-weight:700;
+     background:linear-gradient(100deg,var(--pink),var(--blue));
+     -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:8px 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
+
+  .card{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+    overflow:hidden;box-shadow:0 24px 60px -34px rgba(255,111,181,.4),0 8px 30px -22px rgba(77,166,255,.5);
+    margin-bottom:18px}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--pink),var(--blue))}
+  .card .head{display:flex;align-items:center;justify-content:space-between;
+    padding:16px 18px 0 26px}
+  .dots{display:flex;gap:8px}
+  .dots i{width:11px;height:11px;border-radius:50%}
+  .dots i:nth-child(1){background:var(--pink)} .dots i:nth-child(2){background:var(--muted)} .dots i:nth-child(3){background:var(--blue)}
+  .tag{color:var(--muted);font-size:14px}
+  pre{margin:0;padding:14px 18px 18px 26px;font-size:13.5px;line-height:1.6;
+    white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word;color:var(--ink)}
+  .hl .kw{color:var(--kw);font-weight:600}.hl .str{color:var(--str)}.hl .num{color:var(--num)}
+  .hl .cmt{color:var(--cmt);font-style:italic}.hl .fn{color:var(--fn)}.hl .dec{color:var(--dec)}
+  .out .n{color:var(--num)} .out .end{color:var(--pink)}
+  .out .cursor{color:var(--pink)}
+
+  .run{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:16px;color:#161022;
+    border:0;border-radius:12px;padding:15px 24px;width:100%;
+    background:linear-gradient(100deg,var(--pink),var(--blue));transition:filter .15s,transform .1s}
+  .run:hover{filter:brightness(1.06)} .run:active{transform:translateY(1px)}
+  .run:disabled{filter:grayscale(.3) brightness(.8);cursor:default}
+  .run:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .status{color:var(--muted);font-size:12.5px;text-align:center;min-height:18px;margin:10px 0 18px}
+  .out-card{display:none}
+  .out-card.show{display:block}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">python · live</p>
+    <h1>la_societe()</h1>
+    <p class="sub">Le code ci-dessous s'exécute dans ton navigateur. Touche Exécuter.</p>
+
+    <div class="card">
+      <div class="head"><div class="dots"><i></i><i></i><i></i></div><span class="tag">la_societe.py</span></div>
+      <pre class="hl" id="codeView"></pre>
+    </div>
+
+    <button class="run" id="runBtn">Exécuter</button>
+    <p class="status" id="status"></p>
+
+    <div class="card out-card" id="outCard">
+      <div class="head"><div class="dots"><i></i><i></i><i></i></div><span class="tag">&gt;_ sortie</span></div>
+      <pre class="out" id="outView"></pre>
+    </div>
+  </div>
+
+  <!-- code source, lu tel quel -->
+  <script type="text/plain" id="src">
+def la_societe():
+    beaute = 100
+    justice = 100
+    amour = 100
+    liberte = 100
+
+    efficacite = 0
+
+    while beaute > 0 or justice > 0 or amour > 0 or liberte > 0:
+        efficacite += 1
+
+        beaute -= efficacite
+        justice -= efficacite
+        amour -= efficacite
+        liberte -= efficacite
+
+        print(f"Nous avons gagné {efficacite} points d'efficacité.")
+        print(
+            f"Beauté : {max(beaute, 0)} | "
+            f"Justice : {max(justice, 0)} | "
+            f"Amour : {max(amour, 0)} | "
+            f"Liberté : {max(liberte, 0)}"
+        )
+        print()
+
+    print("Optimisation terminée.")
+    print("Tout fonctionne.")
+    print()
+    print("La beauté était un détour.")
+    print("La justice prenait du temps.")
+    print("L'amour n'était pas mesurable.")
+    print("La liberté était inefficace.")
+    print()
+    print("Nous avons donc tout amélioré.")
+    print()
+    print("Nous avons oublié pourquoi.")
+
+
+la_societe()
+  </script>
+
+<script>
+  var CODE=document.getElementById('src').textContent.replace(/^\n/,'').replace(/\s+$/,'');
+
+  // coloration du code affiche
+  var KW=['def','class','return','if','elif','else','for','while','import','from','as','with','try','except','finally','raise','in','not','and','or','is','None','True','False','lambda','yield','global','nonlocal','pass','break','continue','del','assert','async','await','match','case'];
+  var BUILTIN=['print','len','range','int','str','float','list','dict','set','tuple','bool','type','input','open','enumerate','zip','map','filter','sum','min','max','abs','sorted','reversed','self','super','isinstance','issubclass','getattr','setattr','hasattr','format','round','any','all'];
+  var re=new RegExp('(#[^\\n]*)'+'|([fFrRbBuU]{0,2}(?:"""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'))'+'|([fFrRbBuU]{0,2}(?:"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'))'+'|(@\\w+)'+'|\\b('+KW.join('|')+')\\b'+'|\\b('+BUILTIN.join('|')+')\\b'+'|(\\b\\d[\\d_]*\\.?\\d*\\b|\\.\\d+\\b)','g');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function sp(c,t){return '<span class="'+c+'">'+esc(t)+'</span>';}
+  function highlight(code){var o='',last=0,m;re.lastIndex=0;while((m=re.exec(code))){o+=esc(code.slice(last,m.index));if(m[1])o+=sp('cmt',m[1]);else if(m[2]||m[3])o+=sp('str',m[2]||m[3]);else if(m[4])o+=sp('dec',m[4]);else if(m[5])o+=sp('kw',m[5]);else if(m[6])o+=sp('fn',m[6]);else if(m[7])o+=sp('num',m[7]);last=re.lastIndex;}o+=esc(code.slice(last));return o;}
+  document.getElementById('codeView').innerHTML=highlight(CODE);
+
+  // sortie pre-enregistree (repli si Python ne charge pas)
+  var FALLBACK=[
+    "Optimisation terminée.","Tout fonctionne.","",
+    "La beauté était un détour.","La justice prenait du temps.",
+    "L'amour n'était pas mesurable.","La liberté était inefficace.","",
+    "Nous avons donc tout amélioré.","","Nous avons oublié pourquoi."
+  ];
+
+  var runBtn=document.getElementById('runBtn'), statusEl=document.getElementById('status');
+  var outCard=document.getElementById('outCard'), outView=document.getElementById('outView');
+  var pyodide=null, pyLoading=null;
+
+  function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+
+  async function ensurePyodide(){
+    if(pyodide) return pyodide;
+    if(!pyLoading){
+      pyLoading=(async function(){
+        await loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+        pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
+        return pyodide;
+      })();
+    }
+    return pyLoading;
+  }
+
+  async function getOutput(){
+    try{
+      statusEl.textContent='Chargement de Python...';
+      var py=await ensurePyodide();
+      var buf=[];
+      py.setStdout({batched:function(s){buf.push(s);}});
+      statusEl.textContent='Exécution...';
+      await py.runPythonAsync(CODE);
+      var text=buf.join('');
+      return {lines:text.replace(/\s+$/,'').split('\n'), real:true};
+    }catch(e){
+      return {lines:FALLBACK.slice(), real:false};
+    }
+  }
+
+  function renderLine(line){
+    // colore les chiffres, accentue la chute
+    if(/oubli/i.test(line)) return '<span class="end">'+esc(line)+'</span>';
+    return esc(line).replace(/\d+/g,function(d){return '<span class="n">'+d+'</span>';});
+  }
+
+  var revealTimer=null;
+  function reveal(lines, real){
+    outCard.classList.add('show');
+    outView.innerHTML='';
+    var i=0;
+    clearInterval(revealTimer);
+    revealTimer=setInterval(function(){
+      if(i>=lines.length){
+        clearInterval(revealTimer);
+        statusEl.textContent = real ? 'Terminé.' : 'Terminé (sortie pré-enregistrée).';
+        runBtn.disabled=false; runBtn.textContent='Relancer';
+        return;
+      }
+      outView.innerHTML += (i? '\n':'') + renderLine(lines[i]);
+      i++;
+      outView.scrollTop=outView.scrollHeight;
+      window.scrollTo(0, document.body.scrollHeight);
+    }, 55);
+  }
+
+  runBtn.addEventListener('click', async function(){
+    runBtn.disabled=true; runBtn.textContent='...';
+    var r=await getOutput();
+    reveal(r.lines, r.real);
+  });
+</script>
+</body>
+</html>
